@@ -1,0 +1,321 @@
+/* styles.css */
+
+/* PERBAIKAN RESPONSIVITAS GLOBAL (PENTING!) */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light Mode Variables */
+    --body-bg: #f4f7f6;
+    --container-bg: #ffffff;
+    --text-color: #333;
+    --input-bg: #fffacd; /* Kuning */
+    --input-border: #ccc;
+    --btn-primary: #007bff;
+    --li-incomplete-bg: #f8d7da;
+    --li-incomplete-border: #dc3545;
+    --li-complete-bg: #d4edda;
+    --li-complete-border: #28a745;
+    --folder-tag-bg: #e0e0e0;
+    --folder-tag-text: #555;
+    
+    /* Warna Tombol Mode (Light Mode: Abu) */
+    --toggle-bg: #6c757d; 
+    --toggle-text: #ffffff;
+}
+
+/* DARK MODE STYLES */
+.dark-mode {
+    --body-bg: #1e1e1e;
+    --container-bg: #2d2d2d;
+    --text-color: #e0e0e0;
+    --input-bg: #3c3c3c;
+    --input-border: #555;
+    --btn-primary: #55aaff;
+    --li-incomplete-bg: #402f30;
+    --li-incomplete-border: #993f3f;
+    --li-complete-bg: #304030;
+    --li-complete-border: #4a9d4a;
+    --folder-tag-bg: #444;
+    --folder-tag-text: #ccc;
+    
+    /* Warna Tombol Mode (Dark Mode: Putih) */
+    --toggle-bg: #ffffff; 
+    --toggle-text: #333333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    background-color: var(--body-bg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    transition: background-color 0.5s;
+    color: var(--text-color);
+}
+
+.container {
+    background-color: var(--container-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 700px;
+    transition: background-color 0.5s;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 28px;
+    color: var(--text-color);
+    margin: 0;
+}
+
+/* GAYA TOMBOL TOGGLE MODE */
+#modeToggle {
+    background-color: var(--toggle-bg);
+    color: var(--toggle-text);
+    border: 1px solid var(--toggle-bg); 
+    padding: 6px 12px; 
+    font-size: 14px; 
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+#modeToggle:hover {
+    opacity: 0.9;
+}
+
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    /* PENTING: Mencegah overflow dengan membatasi wrapping */
+    min-width: 0; 
+}
+
+input[type="text"],
+select {
+    padding: 10px; 
+    font-size: 15px; 
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    transition: background-color 0.5s, border-color 0.3s;
+    min-width: 0; /* Mencegah elemen individual mencegah shrink */
+}
+
+input[type="text"] {
+    flex-grow: 2;
+}
+
+select {
+    flex-grow: 1;
+}
+
+/* GAYA TOMBOL TAMBAH */
+.input-area button {
+    padding: 10px 18px; 
+    font-size: 15px; 
+    background-color: var(--btn-primary);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    /* PENTING: Mencegah tombol memakan ruang berlebihan */
+    flex-shrink: 0;
+}
+
+.input-area button:hover {
+    background-color: #0056b3;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* ----------------------------- */
+/* GAYA FOLDER CONTAINER */
+/* ----------------------------- */
+h2 {
+    color: var(--text-color);
+    font-size: 20px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--input-border);
+    padding-bottom: 5px;
+}
+
+#folderIndicators {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 8px; 
+    margin-bottom: 20px;
+}
+
+.folder-wrapper {
+    border-radius: 8px;
+    overflow: hidden; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.folder-header {
+    padding: 10px 15px; 
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+/* Warna Header (Status) */
+.folder-indicator.inactive {
+    background-color: #dc3545; /* Merah */
+}
+
+.folder-indicator.active {
+    background-color: #28a745; /* Hijau */
+}
+
+/* GAYA KHUSUS: MEMBUAT COUNT DAN PANAH MENEMPEL */
+.folder-header .status-info {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+}
+
+.task-count {
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 3px 6px;
+    border-radius: 3px;
+    margin-left: 0; 
+}
+
+.folder-header .arrow {
+    font-size: 1.2em;
+    transition: transform 0.2s;
+    margin-left: 0;
+}
+
+/* Panah tertutup (►) dan terbuka (▼) */
+.folder-header.closed .arrow {
+    /* transform: rotate(0deg); */
+    content: '►';
+}
+.folder-header:not(.closed) .arrow {
+    /* transform: rotate(90deg); */
+    content: '▼';
+}
+
+
+/* Konten Folder (Daftar Tugas) */
+.folder-content {
+    background-color: var(--container-bg); 
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    padding: 0 15px; 
+}
+
+/* Saat folder terbuka */
+.folder-header:not(.closed) + .folder-content {
+    max-height: 1000px; 
+    padding: 5px 15px 10px;
+}
+
+/* GAYA LI DI DALAM FOLDER */
+.folder-content li {
+    padding: 10px;
+    margin: 5px 0; 
+    font-size: 15px; 
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid transparent; 
+    cursor: pointer; /* Menambah kursor pointer untuk li */
+}
+
+/* Incomplete status (Merah/Default) */
+li {
+    background-color: var(--li-incomplete-bg);
+    border-left-color: var(--li-incomplete-border);
+}
+
+/* Completed status (Hijau) */
+li.completed {
+    background-color: var(--li-complete-bg);
+    border-left-color: var(--li-complete-border);
+    color: var(--text-color); 
+    text-decoration: none; 
+}
+
+.dark-mode li.completed {
+    color: var(--text-color);
+}
+
+.task-content {
+    flex-grow: 1;
+}
+
+.folder-tag {
+    display: none;
+}
+
+/* GAYA TOMBOL HAPUS */
+li button {
+    background-color: #6c757d; 
+    color: white;
+    border: none;
+    padding: 5px 8px; 
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 12px; 
+    margin-left: 8px; 
+}
+
+
+/* -------------------------------------- */
+/* MEDIA QUERIES (RESPONSIVITAS) */
+/* -------------------------------------- */
+
+@media (max-width: 650px) {
+    
+    .container {
+        padding: 15px; 
+        margin: 10px;
+        box-shadow: none; 
+    }
+
+    .input-area {
+        flex-direction: column; 
+        gap: 12px; 
+    }
+
+    input[type="text"],
+    select,
+    .input-area button {
+        width: 100%; 
+        margin-left: 0; 
+        border-radius: 5px; 
+        padding: 10px; 
+    }
+}

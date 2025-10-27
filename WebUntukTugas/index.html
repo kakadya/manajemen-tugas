@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Tugas Terstruktur</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <h1>Manajemen Tugas Prioritas 🎯</h1>
+            <button id="modeToggle" onclick="toggleMode()">
+                🌙 Dark Mode
+            </button>
+        </header>
+
+        <div class="input-area">
+            <input type="text" id="taskInput" placeholder="Masukkan tugas baru">
+            
+            <select id="folderInput">
+                <option value="" selected disabled hidden>Pilih Matkul</option>
+                <option value="Agama">Agama</option>
+                <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                <option value="Bahasa Inggris">Bahasa Inggris</option>
+                <option value="Desain Web">Desain Web</option>
+                <option value="Kepemimpinan dan Manajemen Organisasi">Kepemimpinan dan Manajemen Organisasi</option>
+                <option value="Komputer 1">Komputer 1</option>
+                <option value="Konsep Sistem Informasi">Konsep Sistem Informasi</option>
+                <option value="Pendidikan Pancasila">Pendidikan Pancasila</option>
+                <option value="Pengantar Teknologi Informasi">Pengantar Teknologi Informasi</option>
+            </select>
+            
+            <button onclick="addTask()">Tambahkan</button>
+        </div>
+        
+        <h2>Status Mata Kuliah</h2>
+        <div id="folderIndicators">
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
